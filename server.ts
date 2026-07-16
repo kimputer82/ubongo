@@ -14,7 +14,7 @@ import { generateUbongoPuzzle } from "./src/utils/puzzle.js";
 const app = express();
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
-const PORT = 3000;
+const PORT = parseInt(process.env.PORT || "3000", 10);
 
 // In-memory store for game rooms
 // Key: room code (e.g. "ABCD"), Value: room state and associated sockets
